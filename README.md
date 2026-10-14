@@ -13,7 +13,9 @@ Upload the files themselves into the folder that currently holds `index.html` (S
 
 These addresses must open, and they share one layout. English, Bulgarian, French and Turkish share the same pages. The language switch stays on the address.
 
-The timetable is the winter semester 2026/2027 for the 3rd year only (Tuesday–Friday). EU Policies is Wednesday 14:00–17:00 in room 420, Block 4, Campus East. The Friday foreign-policy room is still unconfirmed. The 1st year and the master’s timetable are not in this copy yet. A brass edge means the room passport still marks the room as unconfirmed.
+The bachelor timetable is the winter semester 2026/2027 for the 3rd year only (Tuesday–Friday). EU Policies is Wednesday 14:00–17:00 in room 420, Block 4, Campus East. The Friday foreign-policy room is still unconfirmed. The 1st-year timetable is not on this page yet. A brass edge means the room passport still marks the room as unconfirmed.
+
+The master’s winter timetable 2026/2027 is on the same page, from the CLGEU Winter sheet. Two pairs of classes overlap in that sheet (Wed 16:00–18:00 room 233: Stoicheva and Milanov; Mon afternoon: Danova online 16:00–20:00 and Sokolova room 535 16:00–19:00). They are printed as written.
 
 The same page lists the university days with no classes, from the rector’s order of 9 July 2026.
 

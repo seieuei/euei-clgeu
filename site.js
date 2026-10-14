@@ -589,6 +589,49 @@
       '</ul><p class="note">' +
       esc(t.roomNote) +
       "</p></section>" +
+      (function () {
+        if (!D.slotsMa || !D.slotsMa.length) return "";
+        var labelsMa = {
+          all: t.allDays,
+          mon: t.mon || "Monday",
+          tue: t.tue,
+          wed: t.wed,
+          thu: t.thu,
+          fri: t.fri,
+        };
+        var listMa = D.slotsMa
+          .map(function (slot) {
+            return (
+              '<li class="who"><div><p class="label">' +
+              esc(labelsMa[slot.day] || slot.day) +
+              '</p><p class="wordmark" style="font-size:1.6rem">' +
+              esc(slot.time) +
+              "</p></div><div><p>" +
+              esc(slot.course[l]) +
+              '</p><p class="muted">' +
+              esc(t.teacher) +
+              ": " +
+              esc(slot.teacher[l]) +
+              '</p><p class="muted">' +
+              esc(t.place) +
+              ": " +
+              esc(slot.room[l]) +
+              "</p></div></li>"
+            );
+          })
+          .join("");
+        return (
+          '<section class="section"><p class="kicker">' +
+          esc(t.timeKickerMa) +
+          "</p><h2>" +
+          esc(t.timeTitleMa) +
+          '</h2><p class="lede">' +
+          esc(t.timeLedeMa) +
+          '</p><ol class="list">' +
+          listMa +
+          "</ol></section>"
+        );
+      })() +
       '<section class="section card"><h2>' +
       esc(t.moodleTitle) +
       '</h2><p class="muted">' +
