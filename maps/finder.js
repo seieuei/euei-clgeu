@@ -4,6 +4,7 @@
   var COPY = {
     bg: {
       label: "Търсене на зала",
+      planAlt: "План на първия етаж на Ректората на Софийския университет",
       placeholder: "Зала, стая или служба",
       clear: "Изчисти търсенето",
       empty: "Няма съвпадение",
@@ -19,6 +20,7 @@
     },
     en: {
       label: "Find a room",
+      planAlt: "First-floor plan of the Sofia University Rectorate",
       placeholder: "Hall, room or service",
       clear: "Clear search",
       empty: "No matching rooms",
@@ -34,6 +36,7 @@
     },
     fr: {
       label: "Rechercher une salle",
+      planAlt: "Plan du premier étage du rectorat de l’Université de Sofia",
       placeholder: "Salle, bureau ou service",
       clear: "Effacer la recherche",
       empty: "Aucun résultat",
@@ -49,6 +52,7 @@
     },
     tr: {
       label: "Salon ara",
+      planAlt: "Sofya Üniversitesi Rektörlüğü birinci kat planı",
       placeholder: "Salon, oda veya hizmet",
       clear: "Aramayı temizle",
       empty: "Eşleşen salon yok",
@@ -177,7 +181,7 @@
       var chips = el("div", { class: "finder-chips" });
       var stage = el("div", { class: "finder-stage" });
       var world = el("div", { class: "finder-world" });
-      var image = el("img", { src: "maps/rectorate-first-floor.jpg", alt: t.label, draggable: "false" });
+      var image = el("img", { src: "maps/rectorate-first-floor.jpg", alt: t.planAlt || t.label, draggable: "false" });
       var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       svg.setAttribute("viewBox", "0 0 100 100");
       svg.setAttribute("preserveAspectRatio", "none");
@@ -193,7 +197,7 @@
       root.append(search, chips, stage, card);
 
       var places = [];
-      fetch("maps/places.json?v=20261229g").then(function (response) {
+      fetch("maps/places.json?v=20261229h").then(function (response) {
         if (!response.ok) throw new Error(String(response.status));
         return response.json();
       }).then(function (data) {
