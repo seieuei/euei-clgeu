@@ -193,7 +193,7 @@
       root.append(search, chips, stage, card);
 
       var places = [];
-      fetch("maps/places.json?v=20261229f").then(function (response) {
+      fetch("maps/places.json?v=20261229g").then(function (response) {
         if (!response.ok) throw new Error(String(response.status));
         return response.json();
       }).then(function (data) {

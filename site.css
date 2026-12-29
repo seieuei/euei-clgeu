@@ -299,46 +299,28 @@ h1 { margin: 0.65rem 0 0; font-size: clamp(2rem, 5.5vw, 3.6rem); line-height: 1.
 }
 .hero-media img {
   object-fit: cover;
-  object-position: 62% 42%;
+  object-position: 28% 58%;
 }
 .photo-band picture { display: block; }
 .hero-shade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(11, 37, 69, 0.84) 0%, rgba(11, 37, 69, 0.58) 40%, rgba(11, 37, 69, 0.22) 76%, rgba(11, 37, 69, 0.3) 100%),
-    linear-gradient(180deg, rgba(11, 37, 69, 0.16) 0%, rgba(11, 37, 69, 0.4) 100%);
+    linear-gradient(90deg, rgba(11, 37, 69, 0.88) 0%, rgba(11, 37, 69, 0.62) 38%, rgba(11, 37, 69, 0.2) 70%, rgba(11, 37, 69, 0.28) 100%),
+    linear-gradient(180deg, rgba(11, 37, 69, 0.18) 0%, rgba(11, 37, 69, 0.38) 100%);
   pointer-events: none;
 }
 html[data-theme="dark"] .hero-shade {
   background:
-    linear-gradient(90deg, rgba(7, 21, 37, 0.88) 0%, rgba(7, 21, 37, 0.64) 42%, rgba(7, 21, 37, 0.3) 78%, rgba(7, 21, 37, 0.38) 100%),
-    linear-gradient(180deg, rgba(7, 21, 37, 0.2) 0%, rgba(7, 21, 37, 0.46) 100%);
+    linear-gradient(90deg, rgba(7, 21, 37, 0.9) 0%, rgba(7, 21, 37, 0.68) 40%, rgba(7, 21, 37, 0.28) 72%, rgba(7, 21, 37, 0.36) 100%),
+    linear-gradient(180deg, rgba(7, 21, 37, 0.22) 0%, rgba(7, 21, 37, 0.44) 100%);
 }
 .hero-copy h1,
 .hero-copy .lede,
-.hero-copy .kicker,
-.hero .photo-credit {
+.hero-copy .kicker {
   text-shadow: 0 1px 2px rgba(7, 21, 37, 0.7), 0 10px 28px rgba(7, 21, 37, 0.4);
 }
-.hero::after {
-  content: "";
-  position: absolute;
-  right: -5rem;
-  top: -4.5rem;
-  width: 14rem;
-  height: 14rem;
-  border-radius: 50%;
-  border: 16px solid rgba(228, 197, 122, 0.18);
-  pointer-events: none;
-  z-index: 1;
-}
 .hero .wrap { position: relative; z-index: 2; }
-.hero-credit {
-  position: relative;
-  z-index: 2;
-  margin: 0.85rem 0 0;
-}
 .hero .kicker { color: var(--gold-2); }
 .hero h1 { color: #fff; max-width: 16ch; font-size: clamp(1.85rem, 3.4vw, 2.7rem); }
 .hero .lede { color: #d9e3ee; font-size: 1rem; margin: 0.7rem 0 0; }
@@ -536,6 +518,12 @@ figcaption h2 { margin: 0; font-size: 1.6rem; }
   display: block;
 }
 .photo-band.photo-rectorate img { object-position: center 42%; height: min(38vw, 20rem); }
+.photo-band.photo-europa img {
+  height: auto;
+  aspect-ratio: 1600 / 744;
+  object-fit: cover;
+  object-position: center 46%;
+}
 .photo-band figcaption {
   padding: 0.7rem 1rem 0.85rem;
   border-top: 0;
@@ -560,7 +548,6 @@ html[data-theme="dark"] .photo-band figcaption { background: #071525; }
   text-decoration: underline;
   text-underline-offset: 0.15rem;
 }
-.hero .photo-credit { color: #d9e3ee; }
 footer {
   border-top: 1px solid var(--line);
   padding: 2.2rem 0 3rem;
@@ -572,6 +559,15 @@ html[data-theme="dark"] footer { background: #07101a; }
 .foot a:hover { text-decoration: underline; text-underline-offset: 0.2rem; }
 .foot p { margin: 0.3rem 0; }
 .foot-links { display: grid; gap: 0.25rem; }
+.foot-credits {
+  grid-column: 1 / -1;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+.foot-credits .label { margin-bottom: 0.35rem; }
+.foot-credits .photo-credit { color: var(--muted); margin: 0.15rem 0; }
+.foot-credits .photo-credit a { color: var(--navy); text-decoration: underline; text-underline-offset: 0.15rem; }
+html[data-theme="dark"] .foot-credits .photo-credit a { color: var(--gold-2); }
 
 .tiles { grid-template-columns: 1fr 1fr; margin-top: 1.2rem; }
 .tile { border: 0; }
@@ -865,15 +861,17 @@ html[data-theme="dark"] .finder-chips button.on { background: var(--gold); color
 @media (max-width: 699px) {
   .timeline li { grid-template-columns: 1fr; }
   h1 { max-width: none; }
-  .hero::after { display: none; }
-  .hero-media img { object-position: 78% 32%; }
+  .hero-media img { object-position: 50% 78%; }
   .hero-shade {
-    background: linear-gradient(180deg, rgba(11, 37, 69, 0.5) 0%, rgba(11, 37, 69, 0.4) 42%, rgba(11, 37, 69, 0.52) 100%);
+    background:
+      linear-gradient(180deg, rgba(11, 37, 69, 0.86) 0%, rgba(11, 37, 69, 0.78) 34%, rgba(11, 37, 69, 0.58) 62%, rgba(11, 37, 69, 0.64) 100%);
   }
   html[data-theme="dark"] .hero-shade {
-    background: linear-gradient(180deg, rgba(7, 21, 37, 0.56) 0%, rgba(7, 21, 37, 0.46) 42%, rgba(7, 21, 37, 0.58) 100%);
+    background:
+      linear-gradient(180deg, rgba(7, 21, 37, 0.9) 0%, rgba(7, 21, 37, 0.82) 34%, rgba(7, 21, 37, 0.64) 62%, rgba(7, 21, 37, 0.7) 100%);
   }
   .photo-band img, .photo-band.photo-rectorate img { height: 12.5rem; }
+  .photo-band.photo-europa img { height: auto; min-height: 11.5rem; }
   .finder-stage { height: min(62vh, 28rem); min-height: 16rem; }
   .finder-pin span { font-size: 0.68rem; }
 }

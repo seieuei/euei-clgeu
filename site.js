@@ -39,11 +39,12 @@
   var PHOTOS = {
     berlaymont: {
       base: "img/photos/berlaymont",
-      w: 1920, h: 1080, mid: 960,
-      author: "Romaine",
-      license: "CC0 1.0",
-      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-      source: "https://commons.wikimedia.org/wiki/File:Brussels-Berlaymont_building_(1).jpg",
+      w: 1920, h: 1000, mid: 960,
+      author: "Thijs ter Haar",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+      source: "https://commons.wikimedia.org/wiki/File:European_Union_Flags_2.jpg",
+      mobile: { base: "img/photos/berlaymont-m", w: 1170, mid: 780 },
     },
     parliament: {
       base: "img/photos/parliament",
@@ -55,11 +56,11 @@
     },
     europa: {
       base: "img/photos/europa",
-      w: 1600, h: 1066, mid: 800,
-      author: "FrDr",
+      w: 1600, h: 744, mid: 800,
+      author: "Andreas Axel Kirch",
       license: "CC BY-SA 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-      source: "https://commons.wikimedia.org/wiki/File:Europagebouw_EU_Brussel_01.jpg",
+      source: "https://commons.wikimedia.org/wiki/File:2017-10-17-bruessel-europaviertel-Europa-01.jpg",
     },
     rectorate: {
       base: "img/photos/rectorate",
@@ -71,8 +72,16 @@
     },
   };
   function photoPicture(photo, alt, sizes) {
+    var mobile = photo.mobile
+      ? '<source media="(max-width: 699px)" type="image/webp" srcset="' + photo.mobile.base + "-" + photo.mobile.mid +
+        ".webp " + photo.mobile.mid + "w, " + photo.mobile.base + "-" + photo.mobile.w + ".webp " + photo.mobile.w +
+        'w" sizes="100vw">' +
+        '<source media="(max-width: 699px)" srcset="' + photo.mobile.base + "-" + photo.mobile.mid + ".jpg " +
+        photo.mobile.mid + "w, " + photo.mobile.base + "-" + photo.mobile.w + ".jpg " + photo.mobile.w +
+        'w" sizes="100vw">'
+      : "";
     return (
-      "<picture>" +
+      "<picture>" + mobile +
       '<source type="image/webp" srcset="' + photo.base + "-" + photo.mid + '.webp ' + photo.mid + "w, " +
       photo.base + "-" + photo.w + '.webp ' + photo.w + 'w" sizes="' + sizes + '">' +
       '<img src="' + photo.base + "-" + photo.w + '.jpg" srcset="' + photo.base + "-" + photo.mid + ".jpg " +
@@ -142,6 +151,7 @@
     "</g></svg>";
 
   function shell(t, l, body) {
+    var u = ui(l);
     var desk = routes.map(function (r) {
       var on = r[0] === page || (page === "lecturers" && r[0] === "home") || (page === "map" && r[0] === "timetable");
       return '<a href="' + r[1] + '"' + (on ? ' aria-current="page"' : "") + ">" + esc(t[r[2]]) + "</a>";
@@ -186,7 +196,10 @@
       '</a></p><p><a href="apply.html">' + esc(t.navApply) + '</a></p><p><a href="' + esc(D.hrefs.moodle) +
       '" target="_blank" rel="noreferrer">' + esc(t.moodleTitle) + '</a></p><p><a href="' + esc(D.hrefs.faculty) +
       '" target="_blank" rel="noreferrer">' + esc(t.facultyLink) + '</a></p><p><a href="' + esc(D.hrefs.su) +
-      '" target="_blank" rel="noreferrer">' + esc(t.universityLink) + "</a></p></div></div></footer>"
+      '" target="_blank" rel="noreferrer">' + esc(t.universityLink) +
+      '</a></p></div><div class="foot-credits"><p class="label">' + esc(u.photoCredits) + "</p>" +
+      photoCredit(u, PHOTOS.berlaymont) + photoCredit(u, PHOTOS.parliament) +
+      photoCredit(u, PHOTOS.europa) + photoCredit(u, PHOTOS.rectorate) + "</div></div></footer>"
     );
   }
 
@@ -291,7 +304,7 @@
       '<div class="hero-cards">' +
       card("ba", t.indexBa, t.bachelor, t.baName, glance, "bachelor.html", u.baOnly, t.viewBa) +
       card("ma", t.indexMa, t.master, t.maName, glanceM, "master.html", u.maOpen, t.viewMa) +
-      '</div></div><div class="wrap hero-credit">' + photoCredit(u, PHOTOS.berlaymont) + "</div></section>" +
+      "</div></div></section>" +
       '<section class="section band band-navy"><div class="wrap"><p class="kicker">' + esc(u.numbersKicker) + "</p><h2>" + esc(u.numbersTitle) +
       '</h2><div class="tiles">' +
       /* Figures: https://european-union.europa.eu/principles-countries-history/facts-and-figures-european-union_en
@@ -400,7 +413,7 @@
       esc(t.form) + '</p><p class="wordmark" style="font-size:1.4rem">' + esc(t.bothForms) +
       '</p></div><div class="card"><p class="label">' + esc(t.studyFee) + '</p><p class="wordmark" style="font-size:1.4rem">' +
       esc(t.paid) + "</p></div></div></div>" +
-      photoBand(u, PHOTOS.europa, u.altEuropa, u.captionEuropa) +
+      photoBand(u, PHOTOS.europa, u.altEuropa, u.captionEuropa, "photo-europa") +
       '<div class="wrap">' +
       '<section class="section" id="modules"><h2>' + esc(t.strandTitle) + '</h2><p class="lede">' + esc(u.moduleRule) +
       '</p><div class="mods"><article class="mod asia"><p class="label asia">' + esc(u.asiaTitle) + "</p><h3>" +
