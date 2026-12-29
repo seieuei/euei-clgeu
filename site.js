@@ -157,7 +157,7 @@
     return danova.concat(rest);
   }
   function councilList(t, l) {
-    var rows = '<li class="who"><span class="label">' + esc(t.administrator) +
+    var rows = '<li class="who"><span>' + esc(t.administrator) +
       '</span><div><p class="person-name">' + esc(t.adminName) + "</p></div></li>";
     rows += peopleOrder().map(function (m) {
       return '<li class="who"><span>' + esc(m.faculty[l]) + '</span><div><p class="person-name">' +
@@ -205,22 +205,22 @@
         ["2013", "Hırvatistan Avrupa Birliği’ne katıldı."],
       ],
     };
-    return '<section class="section wrap"><p class="kicker">' + esc(u.timeKicker) + "</p><h2>" + esc(u.timeTitle) +
+    return '<section class="section band band-gold"><div class="wrap"><p class="kicker">' + esc(u.timeKicker) + "</p><h2>" + esc(u.timeTitle) +
       '</h2><ol class="timeline">' + (rows[l] || rows.en).map(function (r) {
         return "<li><time>" + esc(r[0]) + "</time><p>" + esc(r[1]) + "</p></li>";
-      }).join("") + "</ol></section>";
+      }).join("") + "</ol></div></section>";
   }
 
   function home(t, l) {
     var u = ui(l);
     var glance = [[t.degree, t.bachelor], [t.length, t.sem8], [t.language, t.english], [t.city, t.sofia]];
     var glanceM = [[t.degree, t.master], [t.length, t.sem3], [t.language, t.english], [t.city, t.sofia]];
-    function card(kind, index, degree, name, fact, blurb, href, badge) {
+    function card(kind, index, degree, name, fact, href, badge) {
       return '<article class="card prog-card ' + kind + '"><p class="idx">' + esc(index) + " · " + esc(degree) +
         "</p><h2>" + esc(name) + '</h2><p class="badge ' + (kind === "ba" ? "badge-intl" : "badge-open") +
-        '" style="margin-top:.7rem">' + esc(badge) + '</p><dl class="facts-mini">' +
+        '">' + esc(badge) + '</p><dl class="facts-mini">' +
         fact.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") +
-        '</dl><p class="muted">' + esc(blurb) + '</p><p><a class="solid" href="' + href + '">' + esc(t.read) + "</a></p></article>";
+        '</dl><p><a class="solid" href="' + href + '">' + esc(t.read) + "</a></p></article>";
     }
     return (
       '<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><p class="kicker">' + esc(t.homeKicker) + "</p><h1>" + esc(t.homeTitle) +
@@ -230,10 +230,10 @@
       '</a><a class="ghost" href="master.html">' + esc(u.ctaMa) + '</a><a class="ghost" href="apply.html">' +
       esc(u.ctaApply) + '</a><a class="ghost" href="map.html">' + esc(t.rectoratePlan) + "</a></div></div>" +
       '<div class="hero-cards">' +
-      card("ba", t.indexBa, t.bachelor, t.baName, glance, t.baBlurb, "bachelor.html", u.baOnly) +
-      card("ma", t.indexMa, t.master, t.maName, glanceM, t.maBlurb, "master.html", u.maOpen) +
+      card("ba", t.indexBa, t.bachelor, t.baName, glance, "bachelor.html", u.baOnly) +
+      card("ma", t.indexMa, t.master, t.maName, glanceM, "master.html", u.maOpen) +
       "</div></div></section>" +
-      '<section class="section wrap"><p class="kicker">' + esc(u.numbersKicker) + "</p><h2>" + esc(u.numbersTitle) +
+      '<section class="section band band-navy"><div class="wrap"><p class="kicker">' + esc(u.numbersKicker) + "</p><h2>" + esc(u.numbersTitle) +
       '</h2><div class="tiles">' +
       /* Figures: https://european-union.europa.eu/principles-countries-history/facts-and-figures-european-union_en
          Languages: https://european-union.europa.eu/principles-countries-history/languages_en */
@@ -241,27 +241,27 @@
       '<article class="tile"><strong>24</strong><span>' + esc(u.nLang) + "</span><small>" + esc(u.srcEu) + "</small></article>" +
       '<article class="tile"><strong>451m+</strong><span>' + esc(u.nPop) + "</span><small>" + esc(u.srcEu) + "</small></article>" +
       '<article class="tile"><strong>4m km²</strong><span>' + esc(u.nArea) + "</span><small>" + esc(u.srcEu) + "</small></article>" +
-      "</div></section>" +
+      "</div></div></section>" +
       timeline(u, l) +
-      '<section class="section wrap"><p class="kicker">' + esc(u.sofiaKicker) + "</p><h2>" + esc(u.sofiaTitle) +
+      '<section class="section band band-teal"><div class="wrap"><p class="kicker">' + esc(u.sofiaKicker) + "</p><h2>" + esc(u.sofiaTitle) +
       '</h2><div class="thirds" style="margin-top:1.2rem">' +
       /* Sofia capital: https://www.sofia.bg/en/web/sofia-municipality/history
          University: https://www.uni-sofia.bg/index.php/eng/the_university/history/opening */
       '<article class="card"><h3>' + esc(u.sofia1t) + '</h3><p class="muted">' + esc(u.sofia1) + "</p></article>" +
       '<article class="card"><h3>' + esc(u.sofia2t) + '</h3><p class="muted">' + esc(u.sofia2) + "</p></article>" +
       '<article class="card"><h3>' + esc(u.sofia3t) + '</h3><p class="muted">' + esc(u.sofia3) + "</p></article>" +
-      "</div></section>" +
+      "</div></div></section>" +
       faqBlock(u) +
-      '<section class="section wrap" id="people"><p class="kicker">' + esc(u.lectKicker) + "</p><h2>" + esc(u.lectTitle) +
-      "</h2>" + councilList(t, l) + "</section>" +
-      '<section class="section wrap"><p class="kicker">' + esc(u.pathKicker) + "</p><h2>" + esc(u.pathTitle) +
+      '<section class="section band band-people" id="people"><div class="wrap"><p class="kicker">' + esc(u.lectKicker) + "</p><h2>" + esc(u.lectTitle) +
+      "</h2>" + councilList(t, l) + "</div></section>" +
+      '<section class="section band band-warm"><div class="wrap"><p class="kicker">' + esc(u.pathKicker) + "</p><h2>" + esc(u.pathTitle) +
       '</h2><div class="paths"><article class="path"><h3>' + esc(t.bachelor) + "</h3><p>" + esc(t.careerBody) +
       '</p></article><article class="path"><h3>' + esc(t.master) + "</h3><p>" +
       esc(l === "bg" ? "Дипломация и външна политика. Експерти в национални и международни дипломатически и културни институции. Международни организации. Институции на ЕС. Медии. Неправителствен сектор. Академични институции." :
         l === "fr" ? "Diplomatie et politique étrangère. Experts dans des institutions diplomatiques et culturelles nationales et internationales. Organisations internationales. Institutions de l’UE. Médias. Secteur associatif. Institutions universitaires." :
         l === "tr" ? "Diplomasi ve dış politika. Ulusal ve uluslararası diplomatik ve kültürel kurumlarda uzmanlar. Uluslararası kuruluşlar. AB kurumları. Medya. Sivil toplum. Akademik kurumlar." :
         "Diplomacy and foreign policy. Experts in national and international diplomatic and cultural institutions. International organisations. EU institutions. Media. The non-governmental sector. Academic institutions.") +
-      "</p></article></div></section>" +
+      "</p></article></div></div></section>" +
       '<section class="section wrap"><p class="kicker">' + esc(u.resKicker) + "</p><h2>" + esc(u.resTitle) +
       '</h2><div class="thirds" style="margin-top:1.2rem">' +
       '<article class="card"><h3>' + esc(t.navTime) + '</h3><p><a class="textlink" href="timetable.html">' + esc(t.seeTimetable) + "</a></p></article>" +
@@ -291,9 +291,9 @@
       '<section class="section"><h2>' + esc(t.study) + '</h2><p class="label" style="margin-top:1rem">' + esc(t.specTitle) +
       '</p><div class="pair" style="margin-top:0.5rem"><p class="card">' + esc(t.spec1) + '</p><p class="card">' +
       esc(t.spec2) + '</p></div><p class="note">' + esc(t.specOld) + "</p></section>" +
-      '<section class="section" id="mandatory"><h2>' + esc(t.curriculum) + '</h2><p class="lede">' + esc(t.courseNote) +
+      '<section class="section course-band" id="mandatory"><h2>' + esc(t.curriculum) + '</h2><p class="lede">' + esc(t.courseNote) +
       '</p><div class="row-tools" style="margin-top:1.2rem"><div class="chips" role="group" aria-label="' + esc(t.semester) +
-      '">' + buttons + '</div><p class="fine">' + esc(t.semester) + " " + sem.n + " · " + sem.courses.length + " " +
+      '">' + buttons + '</div><p class="sem-head">' + esc(t.semester) + " " + sem.n + " · " + sem.courses.length + " " +
       esc(t.coursesWord) + "</p></div>" + courseCards(sem.courses, l) + "</section>" +
       '<section class="section pair"><div class="card"><h2>' + esc(t.languages) + "</h2><p>" + esc(t.langBody) +
       '</p></div><div class="card"><h2>' + esc(t.graduation) + "</h2><p>" + esc(t.gradBody) + "</p></div></section>" +
@@ -339,7 +339,7 @@
       esc(t.form) + '</p><p class="wordmark" style="font-size:1.4rem">' + esc(t.bothForms) +
       '</p></div><div class="card"><p class="label">' + esc(t.studyFee) + '</p><p class="wordmark" style="font-size:1.4rem">' +
       esc(t.paid) + "</p></div></div>" +
-      '<section class="section"><h2>' + esc(t.strandTitle) + '</h2><p class="lede">' + esc(u.moduleRule) +
+      '<section class="section" id="modules"><h2>' + esc(t.strandTitle) + '</h2><p class="lede">' + esc(u.moduleRule) +
       '</p><div class="mods"><article class="mod asia"><p class="label asia">' + esc(u.asiaTitle) + "</p><h3>" +
       esc(t.strand1) + '</h3><p class="muted">' + esc(t.strand1b) + "</p>" + list(plan.asia, true) +
       '</article><article class="mod africa"><p class="label africa">' + esc(u.africaTitle) + "</p><h3>" +
@@ -348,9 +348,9 @@
       '<div class="core-block" id="mandatory"><h3>' + esc(u.coreTitle) + "</h3>" +
       [1, 2].map(function (n) {
         var group = plan.core.filter(function (c) { return c.sem === n; });
-        return '<div class="sem-group"><p class="label">' + esc(u.semLabel) + " " + n + "</p>" + courseCards(group, l) + "</div>";
+        return '<div class="sem-group sem-' + n + '"><p class="sem-head">' + esc(u.semLabel) + " " + n + "</p>" + courseCards(group, l) + "</div>";
       }).join("") + "</div>" +
-      '<div class="free-block"><h3>' + esc(u.freeTitle) + '</h3><p class="note">' + esc(u.freeNote) + "</p>" +
+      '<div class="free-block"><h3>' + esc(u.freeTitle) + "</h3>" +
       list(plan.free, false) + '<p class="fine">' + esc(u.planSource) + "</p></div></section>" +
       '<section class="section"><h2>' + esc(t.unpublished) + "</h2><p>" + esc(t.unpublishedBody) + "</p></section>" +
       '<section class="section"><h2>' + esc(t.sources) + '</h2><ul class="list"><li>' + ext(D.hrefs.maEn, t.sourceMa1) +
