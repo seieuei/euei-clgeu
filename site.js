@@ -1,7 +1,7 @@
 (function () {
   var D = window.EUEI;
   var dict = D.dict;
-  var state = { menu: false, semester: 1, day: "all", sheet: 0, country: "BG" };
+  var state = { menu: false, semester: 1, day: "all", sheet: 0 };
   var page = document.body.getAttribute("data-page") || "home";
 
   var routes = [
@@ -28,37 +28,6 @@
     home: "descHome", bachelor: "descBa", master: "descMa", timetable: "descTime",
     map: "descMap", apply: "descApply", lecturers: "descLecturers",
   };
-
-  /* Accession years: https://european-union.europa.eu/principles-countries-history/eu-countries_en */
-  var EU = [
-    ["IE", 1973, 28, 92, {en:"Ireland", bg:"Ирландия", fr:"Irlande", tr:"İrlanda"}],
-    ["PT", 1986, 22, 188, {en:"Portugal", bg:"Португалия", fr:"Portugal", tr:"Portekiz"}],
-    ["ES", 1986, 48, 208, {en:"Spain", bg:"Испания", fr:"Espagne", tr:"İspanya"}],
-    ["FR", 1958, 62, 158, {en:"France", bg:"Франция", fr:"France", tr:"Fransa"}],
-    ["BE", 1958, 78, 118, {en:"Belgium", bg:"Белгия", fr:"Belgique", tr:"Belçika"}],
-    ["NL", 1958, 92, 96, {en:"Netherlands", bg:"Нидерландия", fr:"Pays-Bas", tr:"Hollanda"}],
-    ["LU", 1958, 86, 140, {en:"Luxembourg", bg:"Люксембург", fr:"Luxembourg", tr:"Lüksemburg"}],
-    ["DE", 1958, 114, 112, {en:"Germany", bg:"Германия", fr:"Allemagne", tr:"Almanya"}],
-    ["DK", 1973, 112, 72, {en:"Denmark", bg:"Дания", fr:"Danemark", tr:"Danimarka"}],
-    ["IT", 1958, 118, 188, {en:"Italy", bg:"Италия", fr:"Italie", tr:"İtalya"}],
-    ["MT", 2004, 112, 236, {en:"Malta", bg:"Малта", fr:"Malte", tr:"Malta"}],
-    ["AT", 1995, 128, 150, {en:"Austria", bg:"Австрия", fr:"Autriche", tr:"Avusturya"}],
-    ["SI", 2004, 128, 172, {en:"Slovenia", bg:"Словения", fr:"Slovénie", tr:"Slovenya"}],
-    ["HR", 2013, 146, 186, {en:"Croatia", bg:"Хърватия", fr:"Croatie", tr:"Hırvatistan"}],
-    ["CZ", 2004, 136, 128, {en:"Czechia", bg:"Чехия", fr:"Tchéquie", tr:"Çekya"}],
-    ["SK", 2004, 156, 142, {en:"Slovakia", bg:"Словакия", fr:"Slovaquie", tr:"Slovakya"}],
-    ["HU", 2004, 154, 164, {en:"Hungary", bg:"Унгария", fr:"Hongrie", tr:"Macaristan"}],
-    ["PL", 2004, 158, 108, {en:"Poland", bg:"Полша", fr:"Pologne", tr:"Polonya"}],
-    ["LT", 2004, 176, 86, {en:"Lithuania", bg:"Литва", fr:"Lituanie", tr:"Litvanya"}],
-    ["LV", 2004, 178, 64, {en:"Latvia", bg:"Латвия", fr:"Lettonie", tr:"Letonya"}],
-    ["EE", 2004, 176, 42, {en:"Estonia", bg:"Естония", fr:"Estonie", tr:"Estonya"}],
-    ["FI", 1995, 198, 28, {en:"Finland", bg:"Финландия", fr:"Finlande", tr:"Finlandiya"}],
-    ["SE", 1995, 142, 42, {en:"Sweden", bg:"Швеция", fr:"Suède", tr:"İsveç"}],
-    ["RO", 2007, 178, 168, {en:"Romania", bg:"Румъния", fr:"Roumanie", tr:"Romanya"}],
-    ["BG", 2007, 176, 196, {en:"Bulgaria", bg:"България", fr:"Bulgarie", tr:"Bulgaristan"}],
-    ["GR", 1981, 162, 228, {en:"Greece", bg:"Гърция", fr:"Grèce", tr:"Yunanistan"}],
-    ["CY", 2004, 214, 236, {en:"Cyprus", bg:"Кипър", fr:"Chypre", tr:"Kıbrıs"}],
-  ];
 
   function lang() {
     var saved = null;
@@ -182,36 +151,19 @@
         String(i + 1).padStart(2, "0") + "</span><p>" + esc(title) + "</p></article>";
     }).join("") + "</div>";
   }
+  function peopleOrder() {
+    var danova = D.council.filter(function (m) { return m.name.en === "Madeleine Danova"; });
+    var rest = D.council.filter(function (m) { return m.name.en !== "Madeleine Danova"; });
+    return danova.concat(rest);
+  }
   function councilList(t, l) {
     var rows = '<li class="who"><span class="label">' + esc(t.administrator) +
-      '</span><span class="wordmark" style="font-size:1.6rem">' + esc(t.adminName) + "</span></li>";
-    rows += D.council.map(function (m) {
-      return '<li class="who"><span>' + esc(m.faculty[l]) + '</span><div><p class="wordmark" style="font-size:1.5rem">' +
+      '</span><div><p class="person-name">' + esc(t.adminName) + "</p></div></li>";
+    rows += peopleOrder().map(function (m) {
+      return '<li class="who"><span>' + esc(m.faculty[l]) + '</span><div><p class="person-name">' +
         esc(m.name[l]) + "</p>" + (m.note ? '<p class="muted">' + esc(m.note[l]) + "</p>" : "") + "</div></li>";
     }).join("");
-    return '<ul class="list">' + rows + "</ul>";
-  }
-
-  function euMap(u, l) {
-    var selected = EU.filter(function (c) { return c[0] === state.country; })[0] || EU[2];
-    var dots = EU.map(function (c) {
-      return '<g data-act="country" data-code="' + c[0] + '" role="button" tabindex="0" aria-label="' + esc(c[4][l]) + '">' +
-        '<circle class="land' + (c[0] === selected[0] ? " on" : "") + '" cx="' + c[2] + '" cy="' + c[3] + '" r="9"></circle>' +
-        '<text x="' + c[2] + '" y="' + (c[3] + 3.5) + '" text-anchor="middle">' + c[0] + "</text></g>";
-    }).join("");
-    var chips = EU.map(function (c) {
-      return '<button type="button" data-act="country" data-code="' + c[0] + '" aria-pressed="' +
-        (c[0] === selected[0]) + '">' + esc(c[4][l]) + "</button>";
-    }).join("");
-    return (
-      '<section class="section wrap"><p class="kicker">' + esc(u.mapKicker) + "</p><h2>" + esc(u.mapTitle) +
-      '</h2><p class="lede">' + esc(u.mapHint) + '</p><div class="map-panel">' +
-      '<svg class="eu-map" viewBox="0 0 240 270" role="img" aria-label="' + esc(u.mapTitle) + '">' +
-      '<rect class="sea" width="240" height="270"></rect>' + dots + "</svg>" +
-      '<div class="map-readout"><p class="label">' + esc(u.mapPick) + "</p><h3>" + esc(selected[4][l]) +
-      "</h3><p>" + esc(u.joined) + " " + selected[1] + '</p><div class="country-list">' + chips +
-      "</div></div></div></section>"
-    );
+    return '<ul class="list people-list">' + rows + "</ul>";
   }
 
   function timeline(u, l) {
@@ -270,21 +222,17 @@
         fact.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") +
         '</dl><p class="muted">' + esc(blurb) + '</p><p><a class="solid" href="' + href + '">' + esc(t.read) + "</a></p></article>";
     }
-    var spots = D.council.slice(0, 4).map(function (m) {
-      return '<article class="spot-card"><p class="label">' + esc(m.faculty[l]) + "</p><h3>" + esc(m.name[l]) +
-        "</h3>" + (m.note ? '<p class="muted">' + esc(m.note[l]) + "</p>" : "") + "</article>";
-    }).join("");
     return (
-      '<section class="hero"><div class="wrap"><p class="kicker">' + esc(t.homeKicker) + "</p><h1>" + esc(t.homeTitle) +
+      '<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><p class="kicker">' + esc(t.homeKicker) + "</p><h1>" + esc(t.homeTitle) +
       '</h1><p class="lede">' + esc(t.homeLede) + '</p><div class="badge-row"><span class="badge badge-intl">' +
       esc(u.heroBa) + '</span><span class="badge badge-open">' + esc(u.heroMa) +
       '</span></div><div class="hero-actions"><a class="solid" href="bachelor.html">' + esc(u.ctaBa) +
       '</a><a class="ghost" href="master.html">' + esc(u.ctaMa) + '</a><a class="ghost" href="apply.html">' +
-      esc(u.ctaApply) + "</a></div></div></section>" +
-      '<div class="wrap"><div class="cards" style="margin-top:2rem">' +
+      esc(u.ctaApply) + '</a><a class="ghost" href="map.html">' + esc(t.rectoratePlan) + "</a></div></div>" +
+      '<div class="hero-cards">' +
       card("ba", t.indexBa, t.bachelor, t.baName, glance, t.baBlurb, "bachelor.html", u.baOnly) +
       card("ma", t.indexMa, t.master, t.maName, glanceM, t.maBlurb, "master.html", u.maOpen) +
-      "</div></div>" +
+      "</div></div></section>" +
       '<section class="section wrap"><p class="kicker">' + esc(u.numbersKicker) + "</p><h2>" + esc(u.numbersTitle) +
       '</h2><div class="tiles">' +
       /* Figures: https://european-union.europa.eu/principles-countries-history/facts-and-figures-european-union_en
@@ -294,7 +242,7 @@
       '<article class="tile"><strong>451m+</strong><span>' + esc(u.nPop) + "</span><small>" + esc(u.srcEu) + "</small></article>" +
       '<article class="tile"><strong>4m km²</strong><span>' + esc(u.nArea) + "</span><small>" + esc(u.srcEu) + "</small></article>" +
       "</div></section>" +
-      euMap(u, l) + timeline(u, l) +
+      timeline(u, l) +
       '<section class="section wrap"><p class="kicker">' + esc(u.sofiaKicker) + "</p><h2>" + esc(u.sofiaTitle) +
       '</h2><div class="thirds" style="margin-top:1.2rem">' +
       /* Sofia capital: https://www.sofia.bg/en/web/sofia-municipality/history
@@ -304,9 +252,8 @@
       '<article class="card"><h3>' + esc(u.sofia3t) + '</h3><p class="muted">' + esc(u.sofia3) + "</p></article>" +
       "</div></section>" +
       faqBlock(u) +
-      '<section class="section wrap"><p class="kicker">' + esc(u.lectKicker) + "</p><h2>" + esc(u.lectTitle) +
-      '</h2><div class="spot">' + spots + '</div><p style="margin-top:1rem"><a class="textlink" href="lecturers.html">' +
-      esc(t.navLecturers) + "</a></p></section>" +
+      '<section class="section wrap" id="people"><p class="kicker">' + esc(u.lectKicker) + "</p><h2>" + esc(u.lectTitle) +
+      "</h2>" + councilList(t, l) + "</section>" +
       '<section class="section wrap"><p class="kicker">' + esc(u.pathKicker) + "</p><h2>" + esc(u.pathTitle) +
       '</h2><div class="paths"><article class="path"><h3>' + esc(t.bachelor) + "</h3><p>" + esc(t.careerBody) +
       '</p></article><article class="path"><h3>' + esc(t.master) + "</h3><p>" +
@@ -344,7 +291,7 @@
       '<section class="section"><h2>' + esc(t.study) + '</h2><p class="label" style="margin-top:1rem">' + esc(t.specTitle) +
       '</p><div class="pair" style="margin-top:0.5rem"><p class="card">' + esc(t.spec1) + '</p><p class="card">' +
       esc(t.spec2) + '</p></div><p class="note">' + esc(t.specOld) + "</p></section>" +
-      '<section class="section"><h2>' + esc(t.curriculum) + '</h2><p class="lede">' + esc(t.courseNote) +
+      '<section class="section" id="mandatory"><h2>' + esc(t.curriculum) + '</h2><p class="lede">' + esc(t.courseNote) +
       '</p><div class="row-tools" style="margin-top:1.2rem"><div class="chips" role="group" aria-label="' + esc(t.semester) +
       '">' + buttons + '</div><p class="fine">' + esc(t.semester) + " " + sem.n + " · " + sem.courses.length + " " +
       esc(t.coursesWord) + "</p></div>" + courseCards(sem.courses, l) + "</section>" +
@@ -398,7 +345,11 @@
       '</article><article class="mod africa"><p class="label africa">' + esc(u.africaTitle) + "</p><h3>" +
       esc(t.strand2) + '</h3><p class="muted">' + esc(t.strand2b) + "</p>" + list(plan.africa, true) +
       "</article></div>" +
-      '<div class="core-block"><h3>' + esc(u.coreTitle) + "</h3>" + courseCards(plan.core, l) + "</div>" +
+      '<div class="core-block" id="mandatory"><h3>' + esc(u.coreTitle) + "</h3>" +
+      [1, 2].map(function (n) {
+        var group = plan.core.filter(function (c) { return c.sem === n; });
+        return '<div class="sem-group"><p class="label">' + esc(u.semLabel) + " " + n + "</p>" + courseCards(group, l) + "</div>";
+      }).join("") + "</div>" +
       '<div class="free-block"><h3>' + esc(u.freeTitle) + '</h3><p class="note">' + esc(u.freeNote) + "</p>" +
       list(plan.free, false) + '<p class="fine">' + esc(u.planSource) + "</p></div></section>" +
       '<section class="section"><h2>' + esc(t.unpublished) + "</h2><p>" + esc(t.unpublishedBody) + "</p></section>" +
@@ -469,7 +420,7 @@
       '<div class="wrap page-hero"><p class="kicker">' + esc(t.timeKicker) + "</p><h1>" + esc(t.timeTitle) +
       '</h1><p class="lede">' + esc(t.timeLede) +
       '</p><div class="row-tools" style="margin-top:1.5rem"><p class="fine">' + esc(t.noMonday) +
-      '</p><p><a class="textlink" href="map.html">' + esc(t.seeMap) +
+      '</p><p><a class="textlink" href="map.html">' + esc(t.rectoratePlan) +
       '</a> · <a class="textlink" href="timetable-passport.pdf" target="_blank" rel="noreferrer">' +
       esc(t.passportPdf) + "</a></p></div>" +
       '<div class="week" style="grid-template-columns:4.75rem repeat(4,minmax(0,1fr));grid-template-rows:auto repeat(18,1.7rem)">' +
@@ -489,13 +440,11 @@
   }
 
   function mapPage(t, l) {
-    var plan = D.floorPlan;
     return '<div class="wrap page-hero"><p class="kicker">' + esc(t.mapKicker) + "</p><h1>" + esc(t.mapTitle) +
       '</h1><p class="lede">' + esc(t.mapLede) +
-      '</p><p style="margin-top:1rem"><a class="textlink" href="maps/rectorate-first-floor.pdf" target="_blank" rel="noreferrer">' +
-      esc(t.downloadPlan) + '</a></p><figure><img src="' + esc(plan.src) + '" alt="' + esc(plan.title[l]) +
-      '"><figcaption><h2>' + esc(plan.title[l]) + '</h2><p class="muted">' + esc(plan.body[l]) +
-      '</p></figcaption></figure><p class="note">' + esc(t.mapNote) + "</p></div>";
+      '</p><div id="finder" class="finder-host"></div>' +
+      '<p style="margin-top:1rem"><a class="textlink" href="maps/rectorate-first-floor.pdf" target="_blank" rel="noreferrer">' +
+      esc(t.downloadPlan) + '</a></p><p class="note">' + esc(t.mapNote) + "</p></div>";
   }
 
   function apply(t, l) {
@@ -549,6 +498,7 @@
     setMeta('meta[property="og:description"]', desc);
     document.getElementById("app").innerHTML = shell(t, l, (views[page] || home)(t, l));
     applyTheme(th);
+    if (page === "map" && window.EUEIFinder) window.EUEIFinder.mount(document.getElementById("finder"), l);
   }
 
   document.getElementById("app").addEventListener("click", function (e) {
@@ -569,8 +519,6 @@
       state.semester = Number(btn.getAttribute("data-n")); render();
     } else if (act === "day") {
       state.day = btn.getAttribute("data-day"); render();
-    } else if (act === "country") {
-      state.country = btn.getAttribute("data-code"); render();
     }
   });
 
