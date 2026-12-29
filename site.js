@@ -36,6 +36,76 @@
     return "en";
   }
   function ui(l) { return (D.ui && D.ui[l]) || D.ui.en; }
+  var PHOTOS = {
+    berlaymont: {
+      base: "img/photos/berlaymont",
+      w: 1920, h: 1000, mid: 960,
+      author: "Thijs ter Haar",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+      source: "https://commons.wikimedia.org/wiki/File:European_Union_Flags_2.jpg",
+      mobile: { base: "img/photos/berlaymont-m", w: 1170, mid: 780 },
+    },
+    parliament: {
+      base: "img/photos/parliament",
+      w: 1600, h: 1072, mid: 800,
+      author: "Matthias v.d. Elbe",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source: "https://commons.wikimedia.org/wiki/File:EP-Brussels-103.jpg",
+    },
+    europa: {
+      base: "img/photos/europa",
+      w: 1600, h: 744, mid: 800,
+      author: "Andreas Axel Kirch",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:2017-10-17-bruessel-europaviertel-Europa-01.jpg",
+    },
+    rectorate: {
+      base: "img/photos/rectorate",
+      w: 1600, h: 642, mid: 800,
+      author: "Plamen Agov · studiolemontree.com",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Sofia_University_panorama_2.jpg",
+    },
+  };
+  function photoPicture(photo, alt, sizes) {
+    var mobile = photo.mobile
+      ? '<source media="(max-width: 699px)" type="image/webp" srcset="' + photo.mobile.base + "-" + photo.mobile.mid +
+        ".webp " + photo.mobile.mid + "w, " + photo.mobile.base + "-" + photo.mobile.w + ".webp " + photo.mobile.w +
+        'w" sizes="100vw">' +
+        '<source media="(max-width: 699px)" srcset="' + photo.mobile.base + "-" + photo.mobile.mid + ".jpg " +
+        photo.mobile.mid + "w, " + photo.mobile.base + "-" + photo.mobile.w + ".jpg " + photo.mobile.w +
+        'w" sizes="100vw">'
+      : "";
+    return (
+      "<picture>" + mobile +
+      '<source type="image/webp" srcset="' + photo.base + "-" + photo.mid + '.webp ' + photo.mid + "w, " +
+      photo.base + "-" + photo.w + '.webp ' + photo.w + 'w" sizes="' + sizes + '">' +
+      '<img src="' + photo.base + "-" + photo.w + '.jpg" srcset="' + photo.base + "-" + photo.mid + ".jpg " +
+      photo.mid + "w, " + photo.base + "-" + photo.w + ".jpg " + photo.w + 'w" sizes="' + sizes +
+      '" width="' + photo.w + '" height="' + photo.h + '" alt="' + esc(alt) + '" decoding="async">' +
+      "</picture>"
+    );
+  }
+  function photoCredit(u, photo) {
+    return (
+      '<p class="photo-credit">' + esc(u.photoCredit) + ": " + esc(photo.author) +
+      ' · <a href="' + esc(photo.licenseUrl) + '" target="_blank" rel="noreferrer">' + esc(photo.license) +
+      '</a> · <a href="' + esc(photo.source) + '" target="_blank" rel="noreferrer">' + esc(u.photoSource) +
+      "</a> · " + esc(u.photoAdapted) + "</p>"
+    );
+  }
+  function photoBand(u, photo, alt, caption, extraClass) {
+    return (
+      '<figure class="photo-band' + (extraClass ? " " + extraClass : "") + '">' +
+      photoPicture(photo, alt, "100vw") +
+      "<figcaption><p class=\"photo-caption\">" + esc(caption) + "</p>" +
+      photoCredit(u, photo) + "</figcaption></figure>"
+    );
+  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
       if (c === "&") return "&amp;";
@@ -81,6 +151,7 @@
     "</g></svg>";
 
   function shell(t, l, body) {
+    var u = ui(l);
     var desk = routes.map(function (r) {
       var on = r[0] === page || (page === "lecturers" && r[0] === "home") || (page === "map" && r[0] === "timetable");
       return '<a href="' + r[1] + '"' + (on ? ' aria-current="page"' : "") + ">" + esc(t[r[2]]) + "</a>";
@@ -110,9 +181,9 @@
       }).join("") +
       '</div><div class="themes" role="group" aria-label="' + esc(t.themeLabel) + '">' +
       '<button type="button" class="theme-btn theme-sun" data-act="theme" data-theme-choice="light" aria-pressed="' +
-      (th === "light") + '" aria-label="' + esc(t.themeLabel + ": " + t.themeLight) + '" title="' + esc(t.themeLight) + '">' + SUN + "</button>" +
+      (th === "light") + '" aria-label="' + esc(t.themeLabel + (l === "fr" ? " : " : ": ") + t.themeLight) + '" title="' + esc(t.themeLight) + '">' + SUN + "</button>" +
       '<button type="button" class="theme-btn theme-moon" data-act="theme" data-theme-choice="dark" aria-pressed="' +
-      (th === "dark") + '" aria-label="' + esc(t.themeLabel + ": " + t.themeDark) + '" title="' + esc(t.themeDark) + '">' + MOON +
+      (th === "dark") + '" aria-label="' + esc(t.themeLabel + (l === "fr" ? " : " : ": ") + t.themeDark) + '" title="' + esc(t.themeDark) + '">' + MOON +
       "</button></div></div></div>" +
       '<nav class="nav-desk" aria-label="' + esc(t.navHome) + '">' + desk +
       '</nav><nav id="nav-mob" class="nav-mob' + (state.menu ? " open" : "") + '" aria-label="' + esc(t.navHome) + '">' +
@@ -125,7 +196,10 @@
       '</a></p><p><a href="apply.html">' + esc(t.navApply) + '</a></p><p><a href="' + esc(D.hrefs.moodle) +
       '" target="_blank" rel="noreferrer">' + esc(t.moodleTitle) + '</a></p><p><a href="' + esc(D.hrefs.faculty) +
       '" target="_blank" rel="noreferrer">' + esc(t.facultyLink) + '</a></p><p><a href="' + esc(D.hrefs.su) +
-      '" target="_blank" rel="noreferrer">' + esc(t.universityLink) + "</a></p></div></div></footer>"
+      '" target="_blank" rel="noreferrer">' + esc(t.universityLink) +
+      '</a></p></div><div class="foot-credits"><p class="label">' + esc(u.photoCredits) + "</p>" +
+      photoCredit(u, PHOTOS.berlaymont) + photoCredit(u, PHOTOS.parliament) +
+      photoCredit(u, PHOTOS.europa) + photoCredit(u, PHOTOS.rectorate) + "</div></div></footer>"
     );
   }
 
@@ -223,7 +297,8 @@
         '</dl><p><a class="solid" href="' + href + '">' + esc(action) + "</a></p></article>";
     }
     return (
-      '<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><p class="kicker">' + esc(t.homeKicker) + "</p><h1>" + esc(t.homeTitle) +
+      '<section class="hero"><div class="hero-media">' + photoPicture(PHOTOS.berlaymont, u.altBerlaymont, "100vw") +
+      '<div class="hero-shade"></div></div><div class="wrap hero-grid"><div class="hero-copy"><p class="kicker">' + esc(t.homeKicker) + "</p><h1>" + esc(t.homeTitle) +
       '</h1><p class="lede">' + esc(t.homeLede) + '</p><div class="hero-actions"><a class="solid" href="apply.html">' +
       esc(u.ctaApply) + '</a><a class="ghost" href="map.html">' + esc(t.rectoratePlan) + "</a></div></div>" +
       '<div class="hero-cards">' +
@@ -236,8 +311,10 @@
          Languages: https://european-union.europa.eu/principles-countries-history/languages_en */
       '<article class="tile"><strong>27</strong><span>' + esc(u.nMembers) + "</span><small>" + esc(u.srcEu) + "</small></article>" +
       '<article class="tile"><strong>24</strong><span>' + esc(u.nLang) + "</span><small>" + esc(u.srcEu) + "</small></article>" +
-      '<article class="tile"><strong>451m+</strong><span>' + esc(u.nPop) + "</span><small>" + esc(u.srcEu) + "</small></article>" +
-      '<article class="tile"><strong>4m km²</strong><span>' + esc(u.nArea) + "</span><small>" + esc(u.srcEu) + "</small></article>" +
+      '<article class="tile"><strong>' + esc(l === "bg" ? "451 млн.+" : l === "fr" ? "451 M+" : l === "tr" ? "451 milyon+" : "451m+") +
+      '</strong><span>' + esc(u.nPop) + "</span><small>" + esc(u.srcEu) + "</small></article>" +
+      '<article class="tile"><strong>' + esc(l === "bg" ? "4 млн. km²" : l === "fr" ? "4 M km²" : l === "tr" ? "4 milyon km²" : "4m km²") +
+      '</strong><span>' + esc(u.nArea) + "</span><small>" + esc(u.srcEu) + "</small></article>" +
       "</div></div></section>" +
       timeline(u, l) +
       '<section class="section band band-teal"><div class="wrap"><p class="kicker">' + esc(u.sofiaKicker) + "</p><h2>" + esc(u.sofiaTitle) +
@@ -277,14 +354,14 @@
     }).join("");
     return (
       '<div class="wrap page-hero"><p class="kicker">' + esc(t.bachelor) + "</p><h1>" + esc(t.baName) +
-      '</h1><p class="lede">' + esc(t.baLede) + '</p><p class="callout"><strong>' + esc(u.baOnly) +
-      ".</strong> " + esc(t.baFor) + "</p>" +
+      '</h1><p class="lede">' + esc(t.baLede) + '</p><p class="callout">' + esc(t.baFor) + "</p>" +
       facts([[t.degree, t.bachelor], [t.length, t.sem8], [t.language, t.english], [t.form, t.fullTime]]) +
       '<div class="pair"><div class="card"><p class="label">' + esc(t.field) + '</p><p class="wordmark" style="font-size:1.4rem">' +
       esc(t.fieldValue) + '</p></div><div class="card"><p class="label">' + esc(t.qualification) +
-      '</p><p class="wordmark" style="font-size:1.4rem">' + esc(t.qualValue) + "</p></div></div>" +
-      '<section class="section"><h2>' + esc(t.forYou) + "</h2><p>" + esc(t.baEnglish) + '</p><p class="note intl">' +
-      esc(t.baFor) + "</p></section>" +
+      '</p><p class="wordmark" style="font-size:1.4rem">' + esc(t.qualValue) + "</p></div></div></div>" +
+      photoBand(u, PHOTOS.parliament, u.altParliament, u.captionParliament) +
+      '<div class="wrap">' +
+      '<section class="section"><h2>' + esc(t.forYou) + "</h2><p>" + esc(t.baEnglish) + "</p></section>" +
       '<section class="section"><h2>' + esc(t.study) + '</h2><p class="label" style="margin-top:1rem">' + esc(t.specTitle) +
       '</p><div class="pair" style="margin-top:0.5rem"><p class="card">' + esc(t.spec1) + '</p><p class="card">' +
       esc(t.spec2) + '</p></div><p class="note">' + esc(t.specOld) + "</p></section>" +
@@ -295,9 +372,8 @@
       '<section class="section pair"><div class="card"><h2>' + esc(t.languages) + "</h2><p>" + esc(t.langBody) +
       '</p></div><div class="card"><h2>' + esc(t.graduation) + "</h2><p>" + esc(t.gradBody) + "</p></div></section>" +
       '<section class="section"><h2>' + esc(t.careers) + "</h2><p>" + esc(t.careerBody) + "</p></section>" +
-      '<section class="section card"><p class="label">' + esc(t.still) + "</p><p>" + esc(t.oldBody) + "</p></section>" +
       '<section class="section"><h2>' + esc(t.sources) + '</h2><ul class="list"><li>' + ext(D.hrefs.baEn, t.sourceBa1) +
-      "</li><li>" + ext(D.hrefs.baBg, t.sourceBa2) + "</li><li>" + esc(t.sourceBa3) + "</li><li>" +
+      "</li><li>" + ext(D.hrefs.baBg, t.sourceBa2) + "</li><li>" +
       ext(D.hrefPlans.ba2026, t.sourceBa3) + "</li></ul></section></div>" + faqBlock(u)
     );
   }
@@ -307,20 +383,20 @@
     var plan = D.maPlan;
     var winter = {
       "Intercultural Mediation and Negotiation": 1,
-      "Europe and India: A Paradigmatic Cultural Encounter": 1,
-      "Multi-track Diplomacy in the Geopolitics of the 21st century": 1,
+      "Europe, Asia and India: A Paradigmatic Cultural Dialogue": 1,
+      "Multi-track Diplomacy and the Geopolitics of the 21st Century": 1,
       "Diplomatic Seminar": 1,
-      "Cultural determinants of policy making in the EU": 1,
-      "EU, China, Africa: Geopolitical and Cultural Aspects": 1,
-      "Border Regions and Trans-border Economic Cooperation": 1,
-      "EU Geopolitics and the Far East": 1,
+      "Cultural Policy-making in the EU": 1,
+      "EU–China–Africa: Geopolitical and Cultural Dimensions": 1,
+      "Border Areas and Cross-border Cooperation": 1,
+      "Geopolitics of the European Union and the Far East": 1,
       "Institutional Economics": 1,
     };
     function list(items, markWinter) {
       return "<ul>" + items.map(function (c) {
         var title = c[l] || c.en;
         var extra = "";
-        if (markWinter && (winter[c.en] || /China|Индия|India|Far East|Далечния|Institutional|Border|Diplomatic|Intercultural|Multi-track|Cultural determinants/i.test(c.en))) {
+        if (markWinter && winter[c.en]) {
           extra = ' <span class="fine">· ' + esc(u.winterNow) + "</span>";
         }
         return "<li>" + esc(title) + extra + "</li>";
@@ -328,14 +404,15 @@
     }
     return (
       '<div class="wrap page-hero"><p class="kicker">' + esc(t.master) + "</p><h1>" + esc(t.maName) +
-      '</h1><p class="lede">' + esc(t.maLede) + '</p><p class="callout"><strong>' + esc(u.maOpen) +
-      ".</strong> " + esc(t.maFor) + "</p>" +
+      '</h1><p class="lede">' + esc(t.maLede) + '</p><p class="callout">' + esc(t.maFor) + "</p>" +
       facts([[t.degree, t.master], [t.length, t.sem3], [t.language, t.english], [t.city, t.sofia]]) +
       '<p class="note">' + esc(t.maLength) + '</p><p style="margin-top:1rem"><a class="solid" href="timetable.html#ma-timetable">' +
       esc(t.seeTimetable) + '</a></p><div class="pair" style="margin-top:1.2rem"><div class="card"><p class="label">' +
       esc(t.form) + '</p><p class="wordmark" style="font-size:1.4rem">' + esc(t.bothForms) +
       '</p></div><div class="card"><p class="label">' + esc(t.studyFee) + '</p><p class="wordmark" style="font-size:1.4rem">' +
-      esc(t.paid) + "</p></div></div>" +
+      esc(t.paid) + "</p></div></div></div>" +
+      photoBand(u, PHOTOS.europa, u.altEuropa, u.captionEuropa, "photo-europa") +
+      '<div class="wrap">' +
       '<section class="section" id="modules"><h2>' + esc(t.strandTitle) + '</h2><p class="lede">' + esc(u.moduleRule) +
       '</p><div class="mods"><article class="mod asia"><p class="label asia">' + esc(u.asiaTitle) + "</p><h3>" +
       esc(t.strand1) + '</h3><p class="muted">' + esc(t.strand1b) + "</p>" + list(plan.asia, true) +
@@ -348,7 +425,7 @@
         return '<div class="sem-group sem-' + n + '"><p class="sem-head">' + esc(u.semLabel) + " " + n + "</p>" + courseCards(group, l) + "</div>";
       }).join("") + "</div>" +
       '<div class="free-block"><h3>' + esc(u.freeTitle) + "</h3>" +
-      list(plan.free, false) + '<p class="fine">' + esc(u.planSource) + "</p></div></section>" +
+      list(plan.free, false) + "</div></section>" +
       '<section class="section"><h2>' + esc(t.unpublished) + "</h2><p>" + esc(t.unpublishedBody) + "</p></section>" +
       '<section class="section"><h2>' + esc(t.sources) + '</h2><ul class="list"><li>' + ext(D.hrefs.maEn, t.sourceMa1) +
       "</li><li>" + ext(D.hrefs.maBg, t.sourceMa2) + "</li><li>" + esc(t.sourceMa3) + "</li><li>" +
@@ -398,8 +475,8 @@
     var list = shown.length ? shown.map(function (slot) {
       return '<li class="who"><div><p class="label">' + esc(labels[slot.day]) +
         '</p><p class="wordmark" style="font-size:1.6rem">' + esc(slot.time) + "</p></div><div><p>" +
-        esc(slot.course[l]) + '</p><p class="muted">' + esc(t.teacher) + ": " + esc(slot.teacher[l]) +
-        '</p><p class="muted">' + esc(t.place) + ": " + esc(slot.room[l]) + "</p></div></li>";
+        esc(slot.course[l]) + '</p><p class="muted">' + esc(t.teacher) + (l === "fr" ? " : " : ": ") + esc(slot.teacher[l]) +
+        '</p><p class="muted">' + esc(t.place) + (l === "fr" ? " : " : ": ") + esc(slot.room[l]) + "</p></div></li>";
     }).join("") : "<li>" + esc(t.emptyDay) + "</li>";
     var maSection = "";
     if (D.slotsMa && D.slotsMa.length) {
@@ -409,8 +486,8 @@
         D.slotsMa.map(function (slot) {
           return '<li class="who"><div><p class="label">' + esc(labelsMa[slot.day] || slot.day) +
             '</p><p class="wordmark" style="font-size:1.6rem">' + esc(slot.time) + "</p></div><div><p>" +
-            esc(slot.course[l]) + '</p><p class="muted">' + esc(t.teacher) + ": " + esc(slot.teacher[l]) +
-            '</p><p class="muted">' + esc(t.place) + ": " + esc(slot.room[l]) + "</p></div></li>";
+            esc(slot.course[l]) + '</p><p class="muted">' + esc(t.teacher) + (l === "fr" ? " : " : ": ") + esc(slot.teacher[l]) +
+            '</p><p class="muted">' + esc(t.place) + (l === "fr" ? " : " : ": ") + esc(slot.room[l]) + "</p></div></li>";
         }).join("") + "</ol></section>";
     }
     return (
@@ -418,7 +495,7 @@
       '</h1><p class="lede">' + esc(t.timeLede) +
       '</p><div class="row-tools" style="margin-top:1.5rem"><p class="fine">' + esc(t.noMonday) +
       '</p><p><a class="textlink" href="map.html">' + esc(t.rectoratePlan) +
-      '</a> · <a class="textlink" href="timetable-passport.pdf" target="_blank" rel="noreferrer">' +
+      '</a> · <a class="textlink" href="timetable-passport.pdf?v=20261229h" target="_blank" rel="noreferrer">' +
       esc(t.passportPdf) + "</a></p></div>" +
       '<div class="week" style="grid-template-columns:4.75rem repeat(4,minmax(0,1fr));grid-template-rows:auto repeat(18,1.7rem)">' +
       heads + hours + cells + blocks + "</div>" +
@@ -450,14 +527,18 @@
     var titles = { programmes: t.groupProgrammes, english: t.groupEnglish, bulgarian: t.groupBulgarian };
     var groups = D.linkGroups.map(function (g) {
       return '<section class="section"><h2>' + esc(titles[g.id]) + '</h2><ul class="list">' + g.links.map(function (link) {
-        return '<li><p class="label">' + esc(link.tag) + "</p><p>" + ext(link.href, link.tag === "BG" ? link.bg : link.en) +
+        var original = link.tag === "BG" ? link.bg : link.en;
+        var translated = (l === "fr" || l === "tr") && link[l] ? link[l] : "";
+        return '<li><p class="label">' + esc(link.tag) + "</p><p>" + ext(link.href, original) +
+          (translated ? '</p><p class="muted">' + esc(translated) : "") +
           '</p><p class="fine">' + esc(t.opens) + "</p></li>";
       }).join("") + "</ul></section>";
     }).join("");
     return '<div class="wrap page-hero"><p class="kicker">' + esc(t.applyKicker) + "</p><h1>" + esc(t.applyTitle) +
-      '</h1><p class="lede">' + esc(t.applyLede) + '</p><p class="callout"><strong>' + esc(u.baOnly) +
-      ".</strong> " + esc(t.baFor) + '</p><p class="callout"><strong>' + esc(u.maOpen) + ".</strong> " +
-      esc(t.maFor) + '</p><ol class="steps" style="list-style:none;padding:0;margin-top:1.5rem">' +
+      '</h1><p class="lede">' + esc(t.applyLede) + '</p><p class="callout">' + esc(t.baFor) +
+      '</p><p class="callout">' + esc(t.maFor) + "</p></div>" +
+      photoBand(u, PHOTOS.rectorate, u.altRectorate, u.captionRectorate, "photo-rectorate") +
+      '<div class="wrap"><ol class="steps" style="list-style:none;padding:0;margin-top:1.5rem">' +
       steps.map(function (s) {
         return '<li class="card"><p class="idx">' + s[0] + "</p><h2>" + esc(s[1]) + '</h2><p class="muted">' +
           esc(s[2]) + "</p></li>";
@@ -465,14 +546,8 @@
   }
 
   function lecturers(t, l) {
-    var u = ui(l);
-    var cards = D.council.map(function (m) {
-      return '<article class="spot-card"><p class="label">' + esc(m.faculty[l]) + "</p><h3>" + esc(m.name[l]) +
-        "</h3>" + (m.note ? '<p class="muted">' + esc(m.note[l]) + "</p>" : "") + "</article>";
-    }).join("");
     return '<div class="wrap page-hero"><p class="kicker">' + esc(t.councilKicker) + "</p><h1>" + esc(t.councilTitle) +
-      '</h1><p class="lede">' + esc(t.councilLede) + '</p><div class="spot">' + cards +
-      '</div><section class="section"><h2>' + esc(u.lectTitle) + "</h2>" + councilList(t, l) + "</section></div>";
+      '</h1><p class="lede">' + esc(t.councilLede) + "</p>" + councilList(t, l) + "</div>";
   }
 
   var views = { home: home, bachelor: bachelor, master: master, timetable: timetable, map: mapPage, apply: apply, lecturers: lecturers };

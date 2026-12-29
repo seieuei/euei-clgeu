@@ -19,3 +19,7 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^official/?$ apply.html [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^lecturers/?$ lecturers.html [L]
+
+RewriteRule ^ba\.html$ /bachelor.html [R=301,L]
+RewriteRule ^ma\.html$ /master.html [R=301,L]
+RewriteRule ^official\.html$ /apply.html [R=301,L]
