@@ -215,23 +215,20 @@
     var u = ui(l);
     var glance = [[t.degree, t.bachelor], [t.length, t.sem8], [t.language, t.english], [t.city, t.sofia]];
     var glanceM = [[t.degree, t.master], [t.length, t.sem3], [t.language, t.english], [t.city, t.sofia]];
-    function card(kind, index, degree, name, fact, href, badge) {
+    function card(kind, index, degree, name, fact, href, badge, action) {
       return '<article class="card prog-card ' + kind + '"><p class="idx">' + esc(index) + " · " + esc(degree) +
         "</p><h2>" + esc(name) + '</h2><p class="badge ' + (kind === "ba" ? "badge-intl" : "badge-open") +
         '">' + esc(badge) + '</p><dl class="facts-mini">' +
         fact.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") +
-        '</dl><p><a class="solid" href="' + href + '">' + esc(t.read) + "</a></p></article>";
+        '</dl><p><a class="solid" href="' + href + '">' + esc(action) + "</a></p></article>";
     }
     return (
       '<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><p class="kicker">' + esc(t.homeKicker) + "</p><h1>" + esc(t.homeTitle) +
-      '</h1><p class="lede">' + esc(t.homeLede) + '</p><div class="badge-row"><span class="badge badge-intl">' +
-      esc(u.heroBa) + '</span><span class="badge badge-open">' + esc(u.heroMa) +
-      '</span></div><div class="hero-actions"><a class="solid" href="bachelor.html">' + esc(u.ctaBa) +
-      '</a><a class="ghost" href="master.html">' + esc(u.ctaMa) + '</a><a class="ghost" href="apply.html">' +
+      '</h1><p class="lede">' + esc(t.homeLede) + '</p><div class="hero-actions"><a class="solid" href="apply.html">' +
       esc(u.ctaApply) + '</a><a class="ghost" href="map.html">' + esc(t.rectoratePlan) + "</a></div></div>" +
       '<div class="hero-cards">' +
-      card("ba", t.indexBa, t.bachelor, t.baName, glance, "bachelor.html", u.baOnly) +
-      card("ma", t.indexMa, t.master, t.maName, glanceM, "master.html", u.maOpen) +
+      card("ba", t.indexBa, t.bachelor, t.baName, glance, "bachelor.html", u.baOnly, t.viewBa) +
+      card("ma", t.indexMa, t.master, t.maName, glanceM, "master.html", u.maOpen, t.viewMa) +
       "</div></div></section>" +
       '<section class="section band band-navy"><div class="wrap"><p class="kicker">' + esc(u.numbersKicker) + "</p><h2>" + esc(u.numbersTitle) +
       '</h2><div class="tiles">' +

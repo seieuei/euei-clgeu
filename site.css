@@ -752,7 +752,7 @@ html[data-theme="dark"] .finder-chips button.on { background: var(--gold); color
   .who, .course { grid-template-columns: 12rem 1fr; gap: 1rem; align-items: baseline; }
   .pair, .steps, .mods, .spot, .paths { grid-template-columns: 1fr 1fr; }
   .course-grid { grid-template-columns: 1fr 1fr; }
-  .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr); align-items: start; }
+  .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr); align-items: center; }
   .hero h1 { max-width: 14ch; }
 }
 @media (min-width: 900px) {
