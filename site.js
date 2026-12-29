@@ -36,6 +36,67 @@
     return "en";
   }
   function ui(l) { return (D.ui && D.ui[l]) || D.ui.en; }
+  var PHOTOS = {
+    berlaymont: {
+      base: "img/photos/berlaymont",
+      w: 1920, h: 1080, mid: 960,
+      author: "Romaine",
+      license: "CC0 1.0",
+      licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Brussels-Berlaymont_building_(1).jpg",
+    },
+    parliament: {
+      base: "img/photos/parliament",
+      w: 1600, h: 1072, mid: 800,
+      author: "Matthias v.d. Elbe",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source: "https://commons.wikimedia.org/wiki/File:EP-Brussels-103.jpg",
+    },
+    europa: {
+      base: "img/photos/europa",
+      w: 1600, h: 1066, mid: 800,
+      author: "FrDr",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Europagebouw_EU_Brussel_01.jpg",
+    },
+    rectorate: {
+      base: "img/photos/rectorate",
+      w: 1600, h: 642, mid: 800,
+      author: "Plamen Agov · studiolemontree.com",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Sofia_University_panorama_2.jpg",
+    },
+  };
+  function photoPicture(photo, alt, sizes) {
+    return (
+      "<picture>" +
+      '<source type="image/webp" srcset="' + photo.base + "-" + photo.mid + '.webp ' + photo.mid + "w, " +
+      photo.base + "-" + photo.w + '.webp ' + photo.w + 'w" sizes="' + sizes + '">' +
+      '<img src="' + photo.base + "-" + photo.w + '.jpg" srcset="' + photo.base + "-" + photo.mid + ".jpg " +
+      photo.mid + "w, " + photo.base + "-" + photo.w + ".jpg " + photo.w + 'w" sizes="' + sizes +
+      '" width="' + photo.w + '" height="' + photo.h + '" alt="' + esc(alt) + '" decoding="async">' +
+      "</picture>"
+    );
+  }
+  function photoCredit(u, photo) {
+    return (
+      '<p class="photo-credit">' + esc(u.photoCredit) + ": " + esc(photo.author) +
+      ' · <a href="' + esc(photo.licenseUrl) + '" target="_blank" rel="noreferrer">' + esc(photo.license) +
+      '</a> · <a href="' + esc(photo.source) + '" target="_blank" rel="noreferrer">' + esc(u.photoSource) +
+      "</a> · " + esc(u.photoAdapted) + "</p>"
+    );
+  }
+  function photoBand(u, photo, alt, caption, extraClass) {
+    return (
+      '<figure class="photo-band' + (extraClass ? " " + extraClass : "") + '">' +
+      photoPicture(photo, alt, "100vw") +
+      "<figcaption><p class=\"photo-caption\">" + esc(caption) + "</p>" +
+      photoCredit(u, photo) + "</figcaption></figure>"
+    );
+  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
       if (c === "&") return "&amp;";
@@ -223,13 +284,14 @@
         '</dl><p><a class="solid" href="' + href + '">' + esc(action) + "</a></p></article>";
     }
     return (
-      '<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><p class="kicker">' + esc(t.homeKicker) + "</p><h1>" + esc(t.homeTitle) +
+      '<section class="hero"><div class="hero-media">' + photoPicture(PHOTOS.berlaymont, u.altBerlaymont, "100vw") +
+      '<div class="hero-shade"></div></div><div class="wrap hero-grid"><div class="hero-copy"><p class="kicker">' + esc(t.homeKicker) + "</p><h1>" + esc(t.homeTitle) +
       '</h1><p class="lede">' + esc(t.homeLede) + '</p><div class="hero-actions"><a class="solid" href="apply.html">' +
       esc(u.ctaApply) + '</a><a class="ghost" href="map.html">' + esc(t.rectoratePlan) + "</a></div></div>" +
       '<div class="hero-cards">' +
       card("ba", t.indexBa, t.bachelor, t.baName, glance, "bachelor.html", u.baOnly, t.viewBa) +
       card("ma", t.indexMa, t.master, t.maName, glanceM, "master.html", u.maOpen, t.viewMa) +
-      "</div></div></section>" +
+      '</div></div><div class="wrap hero-credit">' + photoCredit(u, PHOTOS.berlaymont) + "</div></section>" +
       '<section class="section band band-navy"><div class="wrap"><p class="kicker">' + esc(u.numbersKicker) + "</p><h2>" + esc(u.numbersTitle) +
       '</h2><div class="tiles">' +
       /* Figures: https://european-union.europa.eu/principles-countries-history/facts-and-figures-european-union_en
@@ -282,7 +344,9 @@
       facts([[t.degree, t.bachelor], [t.length, t.sem8], [t.language, t.english], [t.form, t.fullTime]]) +
       '<div class="pair"><div class="card"><p class="label">' + esc(t.field) + '</p><p class="wordmark" style="font-size:1.4rem">' +
       esc(t.fieldValue) + '</p></div><div class="card"><p class="label">' + esc(t.qualification) +
-      '</p><p class="wordmark" style="font-size:1.4rem">' + esc(t.qualValue) + "</p></div></div>" +
+      '</p><p class="wordmark" style="font-size:1.4rem">' + esc(t.qualValue) + "</p></div></div></div>" +
+      photoBand(u, PHOTOS.parliament, u.altParliament, u.captionParliament) +
+      '<div class="wrap">' +
       '<section class="section"><h2>' + esc(t.forYou) + "</h2><p>" + esc(t.baEnglish) + '</p><p class="note intl">' +
       esc(t.baFor) + "</p></section>" +
       '<section class="section"><h2>' + esc(t.study) + '</h2><p class="label" style="margin-top:1rem">' + esc(t.specTitle) +
@@ -335,7 +399,9 @@
       esc(t.seeTimetable) + '</a></p><div class="pair" style="margin-top:1.2rem"><div class="card"><p class="label">' +
       esc(t.form) + '</p><p class="wordmark" style="font-size:1.4rem">' + esc(t.bothForms) +
       '</p></div><div class="card"><p class="label">' + esc(t.studyFee) + '</p><p class="wordmark" style="font-size:1.4rem">' +
-      esc(t.paid) + "</p></div></div>" +
+      esc(t.paid) + "</p></div></div></div>" +
+      photoBand(u, PHOTOS.europa, u.altEuropa, u.captionEuropa) +
+      '<div class="wrap">' +
       '<section class="section" id="modules"><h2>' + esc(t.strandTitle) + '</h2><p class="lede">' + esc(u.moduleRule) +
       '</p><div class="mods"><article class="mod asia"><p class="label asia">' + esc(u.asiaTitle) + "</p><h3>" +
       esc(t.strand1) + '</h3><p class="muted">' + esc(t.strand1b) + "</p>" + list(plan.asia, true) +
@@ -457,7 +523,9 @@
     return '<div class="wrap page-hero"><p class="kicker">' + esc(t.applyKicker) + "</p><h1>" + esc(t.applyTitle) +
       '</h1><p class="lede">' + esc(t.applyLede) + '</p><p class="callout"><strong>' + esc(u.baOnly) +
       ".</strong> " + esc(t.baFor) + '</p><p class="callout"><strong>' + esc(u.maOpen) + ".</strong> " +
-      esc(t.maFor) + '</p><ol class="steps" style="list-style:none;padding:0;margin-top:1.5rem">' +
+      esc(t.maFor) + "</p></div>" +
+      photoBand(u, PHOTOS.rectorate, u.altRectorate, u.captionRectorate, "photo-rectorate") +
+      '<div class="wrap"><ol class="steps" style="list-style:none;padding:0;margin-top:1.5rem">' +
       steps.map(function (s) {
         return '<li class="card"><p class="idx">' + s[0] + "</p><h2>" + esc(s[1]) + '</h2><p class="muted">' +
           esc(s[2]) + "</p></li>";

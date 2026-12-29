@@ -1977,7 +1977,17 @@ window.EUEI.ui = {
     baOnly: "Only for international students",
     maOpen: "Open to Bulgarian and international students",
     instTitle: "EU institutions",
-    instLede: "Seven institutions, as listed by the European Union."
+    instLede: "Seven institutions, as listed by the European Union.",
+    photoCredit: "Photo",
+    photoSource: "Source",
+    photoAdapted: "Resized for the web",
+    altBerlaymont: "The Berlaymont building, seat of the European Commission, Brussels",
+    altParliament: "The Paul-Henri Spaak building of the European Parliament, Brussels",
+    altEuropa: "The Europa building, seat of the European Council, Brussels",
+    altRectorate: "The Rectorate of Sofia University St. Kliment Ohridski",
+    captionParliament: "European Parliament, Brussels",
+    captionEuropa: "European Council, Europa building, Brussels",
+    captionRectorate: "Sofia University Rectorate"
   },
   bg: {
     heroBa: "Бакалавър · само за чуждестранни студенти",
@@ -2032,7 +2042,17 @@ window.EUEI.ui = {
     baOnly: "Само за чуждестранни студенти",
     maOpen: "Отворена за български и чуждестранни студенти",
     instTitle: "Институции на ЕС",
-    instLede: "Седем институции, както ги изброява Европейският съюз."
+    instLede: "Седем институции, както ги изброява Европейският съюз.",
+    photoCredit: "Снимка",
+    photoSource: "Източник",
+    photoAdapted: "Преоразмерена за уеб",
+    altBerlaymont: "Сградата „Берлеймон“, седалище на Европейската комисия, Брюксел",
+    altParliament: "Сградата „Пол-Анри Спаак“ на Европейския парламент, Брюксел",
+    altEuropa: "Сградата „Европа“, седалище на Европейския съвет, Брюксел",
+    altRectorate: "Ректоратът на Софийския университет „Св. Климент Охридски“",
+    captionParliament: "Европейски парламент, Брюксел",
+    captionEuropa: "Европейски съвет, сграда „Европа“, Брюксел",
+    captionRectorate: "Ректорат на Софийския университет"
   },
   fr: {
     heroBa: "Licence · étudiants internationaux uniquement",
@@ -2087,7 +2107,17 @@ window.EUEI.ui = {
     baOnly: "Réservée aux étudiants internationaux",
     maOpen: "Ouvert aux étudiants bulgares et internationaux",
     instTitle: "Institutions de l’UE",
-    instLede: "Sept institutions, telles que les liste l’Union européenne."
+    instLede: "Sept institutions, telles que les liste l’Union européenne.",
+    photoCredit: "Photo",
+    photoSource: "Source",
+    photoAdapted: "Redimensionnée pour le web",
+    altBerlaymont: "Le bâtiment Berlaymont, siège de la Commission européenne, Bruxelles",
+    altParliament: "Le bâtiment Paul-Henri Spaak du Parlement européen, Bruxelles",
+    altEuropa: "Le bâtiment Europa, siège du Conseil européen, Bruxelles",
+    altRectorate: "Le rectorat de l’Université de Sofia Saint-Clément-d’Ohrid",
+    captionParliament: "Parlement européen, Bruxelles",
+    captionEuropa: "Conseil européen, bâtiment Europa, Bruxelles",
+    captionRectorate: "Rectorat de l’Université de Sofia"
   },
   tr: {
     heroBa: "Lisans · yalnızca uluslararası öğrenciler",
@@ -2142,6 +2172,16 @@ window.EUEI.ui = {
     baOnly: "Yalnızca uluslararası öğrenciler için",
     maOpen: "Bulgar ve uluslararası öğrencilere açık",
     instTitle: "AB kurumları",
-    instLede: "Avrupa Birliği’nin listelediği yedi kurum."
+    instLede: "Avrupa Birliği’nin listelediği yedi kurum.",
+    photoCredit: "Fotoğraf",
+    photoSource: "Kaynak",
+    photoAdapted: "Web için yeniden boyutlandırıldı",
+    altBerlaymont: "Avrupa Komisyonu’nun merkezi Berlaymont binası, Brüksel",
+    altParliament: "Avrupa Parlamentosu’nun Paul-Henri Spaak binası, Brüksel",
+    altEuropa: "Avrupa Konseyi’nin merkezi Europa binası, Brüksel",
+    altRectorate: "Sofya Üniversitesi Aziz Kliment Ohridski Rektörlük binası",
+    captionParliament: "Avrupa Parlamentosu, Brüksel",
+    captionEuropa: "Avrupa Konseyi, Europa binası, Brüksel",
+    captionRectorate: "Sofya Üniversitesi Rektörlüğü"
   }
 };
